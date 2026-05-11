@@ -1,0 +1,18 @@
+{
+  "name": "app",
+  "version": "1.0.0",
+  "description": "FastAPI + React Todo Application frontend",
+  "main": "app.js",
+  "scripts": {
+    "test": "jest --testEnvironment jsdom --forceExit"
+  },
+  "devDependencies": {
+    "jest": "^26.6.3"
+  },
+  "jest": {
+    "testEnvironment": "jsdom",
+    "testMatch": [
+      "**/*.test.js"
+    ]
+  }
+}

@@ -1,0 +1,108 @@
+Iteration 1
+============================================================
+
+(node:1670542) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+PASS ./app.test.js
+  validateTask
+    ✓ valid title returns { valid: true, error: null } (2 ms)
+    ✓ empty string is invalid
+    ✓ whitespace-only string is invalid
+    ✓ null is invalid (1 ms)
+    ✓ undefined is invalid
+    ✓ number is invalid
+    ✓ array is invalid
+    ✓ object is invalid (1 ms)
+    ✓ title of exactly 200 chars is valid
+    ✓ title of 201 chars is invalid
+    ✓ single character title is valid
+    ✓ invalid inputs return a non-empty error string (1 ms)
+  formatDate
+    ✓ null returns empty string
+    ✓ undefined returns empty string
+    ✓ empty string returns empty string
+    ✓ invalid date string returns empty string (1 ms)
+    ✓ valid ISO string returns readable date containing year (16 ms)
+    ✓ valid ISO string returns readable date containing "May" (1 ms)
+    ✓ does not throw on garbage input
+    ✓ returns a non-empty string for a well-formed date
+  filterTasks
+    ✓ filter "all" returns all tasks (1 ms)
+    ✓ filter "completed" returns only completed tasks
+    ✓ filter "pending" returns only pending tasks
+    ✓ unknown filter returns all tasks
+    ✓ null input returns empty array (1 ms)
+    ✓ non-array input returns empty array
+    ✓ empty array returns empty array
+    ✓ does not mutate original array (1 ms)
+    ✓ all completed tasks are filtered correctly
+  sortTasks
+    ✓ pending tasks appear before completed tasks
+    ✓ among pending tasks, newer tasks appear first (1 ms)
+    ✓ does not mutate the original array
+    ✓ null input returns empty array
+    ✓ undefined input returns empty array
+    ✓ empty array returns empty array
+    ✓ tasks without created_at do not throw (1 ms)
+    ✓ single-element array is returned as-is
+  createTaskPayload
+    ✓ trims title whitespace
+    ✓ trims description whitespace
+    ✓ empty description becomes null
+    ✓ whitespace-only description becomes null (1 ms)
+    ✓ completed is always false
+    ✓ handles null description gracefully
+    ✓ handles undefined description gracefully
+    ✓ handles null title gracefully (returns empty title)
+    ✓ returned object has the expected keys (1 ms)
+  isTaskComplete
+    ✓ returns true when completed is true
+    ✓ returns false when completed is false
+    ✓ returns false for null (1 ms)
+    ✓ returns false for undefined
+    ✓ returns false when completed field is absent
+    ✓ returns false for an empty object
+  getCompletedCount
+    ✓ counts completed tasks correctly
+    ✓ returns 0 for empty array
+    ✓ returns 0 for null (1 ms)
+    ✓ returns 0 for undefined
+    ✓ returns 0 when no tasks are completed
+    ✓ returns total when all tasks are completed
+  getPendingCount
+    ✓ counts pending tasks correctly
+    ✓ returns 0 for empty array (1 ms)
+    ✓ returns 0 for null
+    ✓ returns 0 for undefined
+    ✓ returns 0 when all tasks are completed
+    ✓ getCompletedCount + getPendingCount equals total
+  truncateText
+    ✓ truncates long text and appends "..."
+    ✓ returns text unchanged when within limit (1 ms)
+    ✓ returns text unchanged when exactly at limit
+    ✓ returns empty string for null
+    ✓ returns empty string for undefined
+    ✓ returns empty string for non-string text
+    ✓ returns empty string when maxLength is 0
+    ✓ returns empty string when maxLength is negative (1 ms)
+    ✓ returns empty string when maxLength is a non-number
+    ✓ truncates to exactly maxLength characters before the ellipsis
+  generateTempId
+    ✓ returns a string
+    ✓ starts with "temp_"
+    ✓ generates unique IDs across many calls (1 ms)
+    ✓ has a non-trivial length (more than 5 characters)
+  getFilterLabel
+    ✓ "all" filter label includes total count
+    ✓ "completed" filter label includes completed count
+    ✓ "pending" filter label includes pending count (1 ms)
+    ✓ unknown filter returns the filter string itself
+    ✓ handles zero counts without throwing
+
+Test Suites: 1 passed, 1 total
+Tests:       83 passed, 83 total
+Snapshots:   0 total
+Time:        0.694 s, estimated 1 s
+Ran all test suites.
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+
